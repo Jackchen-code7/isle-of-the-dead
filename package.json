@@ -1,0 +1,17 @@
+{
+  "name": "isle",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0 --directory dist"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.25.9",
+    "three": "0.179.1"
+  }
+}

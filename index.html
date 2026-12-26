@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b1e">
+<meta name="description" content="在三维海岛上重访阿诺德·勃克林的《死之岛》。转动视角，或随渡船驶向岛心。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141e21' rx='7'/%3E%3Cpath fill='%23e1bc78' d='M11 22Q9 10 14 4Q17 11 16 22M17 22Q16 14 20 8Q24 16 22 22M5 24H27V25H5Z'/%3E%3C/svg%3E">
+<title>死之岛 · Die Toteninsel</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="isle" viewBox="0 0 56 68">
+    <g fill="none" stroke="currentColor" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 47V30a24 24 0 1 1 48 0v17M9 42V30a19 19 0 0 1 38 0v11" opacity=".8"/>
+      <path d="M1 49q7-4 10-10l7-2 6 7 5 1 8-8 6 2 4 5 8 5H1Zm4 4h22l-4 1h19m-28 4h18l-2 1h8m-11 4h4M42 52h7"/>
+      <circle cx="38.3" cy="26.5" r="3.2"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M18 43q-1-12 2-19 4 8 2 19Zm6 2q-2-17 3-29 4 8 2 29Zm7 0q-1-12 2-16 3 6 1 13Z"/>
+      <path d="m28 1 1.1 4 3.3 1-3.3 1-1.1 4-1.1-4-3.3-1 3.3-1Z"/>
+    </g>
+  </symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><g class="equalizer"><path d="M2 10v4"/><path d="M7 6v12"/><path d="M12 3v18"/><path d="M17 7v10"/><path d="M22 10v4"/></g></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 11h2v6m-2 0h4"/><circle cx="12" cy="7.5" r=".55" fill="currentColor"/></symbol>
+  <symbol id="art" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m3 16 5.3-5.2 5.7 5.4 2.9-2.9 4.4 4.2"/><circle cx="15.8" cy="9.4" r="1.65"/></symbol>
+  <symbol id="boat" viewBox="0 0 24 24"><path d="M3.5 11.8 12 9l8.5 2.8-2 5.1c-2.1 1.5-4.9.8-6.5-.6-1.7 1.6-4.6 2-6.5.6zM12 16V9m-5.5 1.8L8 5.5h8l1.5 5.3M12 5.5V3M2 20q2.6 1.5 5 .1 2.4 1.6 5 0 2.7 1.6 5 0 2.3 1.4 5-.1"/></symbol>
+  <symbol id="above" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2.3 12.2l9.7 4.9 9.7-4.9M2.3 16.5l9.7 4.8 9.7-4.8"/></symbol>
+  <symbol id="orbit" viewBox="0 0 24 24"><path d="M9 18.2c-4.1-.7-7.4-2.9-7.4-5.8 0-3.3 4.7-6.2 10.4-6.2 5.6 0 10.4 2.8 10.4 6.2 0 2.9-3.4 5.3-7.9 5.9m2.4-3.5-3 3.6 3.7 2.3"/><circle cx="12" cy="12" r="2.9"/></symbol>
+  <symbol id="mouse" viewBox="0 0 24 24"><rect x="5.6" y="2" width="12.8" height="20" rx="6.4"/><path d="M12 6v4"/></symbol>
+  <symbol id="drag" viewBox="0 0 24 24"><path d="M9.7 11.5V4.2a1.65 1.65 0 1 0-3.3 0v10L4 11a1.5 1.5 0 1 0-2.4 1.9l4.1 6.2A6 6 0 0 0 11 22h3a6 6 0 0 0 6-6v-5.8a1.7 1.7 0 0 0-3.4 0V12 8.1a1.7 1.7 0 1 0-3.4 0V11 7a1.75 1.75 0 0 0-3.5 0"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 10a8 8 0 1 1 .9 6"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke-width="3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m7 5 11 7-11 7z" fill="currentColor"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<main>
+  <div class="poster"></div>
+  <canvas aria-label="《死之岛》三维场景，拖动旋转，滚轮或双指缩放" tabindex="0"></canvas>
+  <div class="matte"></div>
+  <header>
+    <div class="signature"><svg class="seal"><use href="#isle"/></svg>
+      <div><h1>死之岛</h1><div class="latin" lang="de">Die Toteninsel</div></div>
+    </div>
+    <div class="utilities">
+      <button id="audio" class="round" aria-label="开启环境音" data-tip="开启环境音" aria-pressed="false"><svg><use href="#sound"/></svg></button>
+      <button id="about" class="round" aria-label="作品介绍" data-tip="作品介绍" aria-haspopup="dialog"><svg><use href="#info"/></svg></button>
+      <button id="screen" class="round" aria-label="进入全屏" data-tip="进入全屏"><svg><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="tour" hidden>
+     <button id="toggle" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+     <span id="elapsed">00:00</span>
+     <input id="timeline" type="range" min="0" max="1000" value="0" aria-label="漫游进度">
+     <span id="duration"></span>
+  </div>
+  <footer>
+    <div class="hints">
+      <span><svg><use href="#drag"/></svg>拖动旋转</span>
+      <span><svg><use href="#mouse"/></svg><b>滚轮缩放</b></span>
+    </div>
+    <nav aria-label="切换视角" class="glass">
+      <button data-view="home" aria-pressed="true"><svg><use href="#art"/></svg>原画视角</button>
+      <button data-view="boat" aria-pressed="false"><svg><use href="#boat"/></svg>随舟入岛</button>
+      <button data-view="above" aria-pressed="false"><svg><use href="#above"/></svg>俯瞰全岛</button>
+      <button data-view="orbit" aria-pressed="false"><svg><use href="#orbit"/></svg>环岛漫游</button>
+    </nav>
+    <div class="adjust glass">
+      <button id="out" aria-label="缩小" data-tip="缩小"><svg><use href="#minus"/></svg></button>
+      <button id="in" aria-label="放大" data-tip="放大"><svg><use href="#plus"/></svg></button>
+      <i></i>
+      <button id="reset" aria-label="复位" data-tip="复位"><svg><use href="#return"/></svg></button>
+    </div>
+  </footer>
+  <div class="notice" role="status" hidden></div>
+</main>
+<dialog aria-labelledby="info-title">
+  <button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+  <div class="latin">Die Toteninsel</div>
+  <h2 id="info-title">死之岛</h2>
+  <div class="credit">阿诺德·勃克林　<span>Arnold Böcklin</span></div>
+  <p>1880 年至 1886 年，瑞士画家勃克林先后绘制了五个版本的《死之岛》。划船人背对孤岛，白袍人朝向柏树之间的暗处。两人之间，只有水声。</p>
+  <p>这个三维场景以画中的正面为起点。绕到岛后，你会看见沿海延伸的石壁。转入岛心，石阶通向柏树下的墓室。原画未呈现的部分由此版本补绘。</p>
+  <div class="keys">
+    <span>切换视角</span><span>1 – 4</span>
+    <span>旋转与缩放</span><span>方向键　＋ / −</span>
+    <span>播放或暂停漫游</span><span>空格键</span>
+    <span>隐藏或显示界面</span><span>H</span>
+  </div>
+  <div class="credits">岩石材质　Poly Haven · Rock Face 03 (CC0)</div>
+</dialog>
+<script>/*APP*/</script>
+</body></html>
